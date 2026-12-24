@@ -14,9 +14,9 @@ This project analyses Google's public **GA4 obfuscated sample e-commerce dataset
 4. **Device is not the cause.** Desktop and mobile convert almost identically, with mobile slightly ahead (7.5% vs 7.0% of viewers).
 5. **Referral traffic converts 1.7 times better than paid search.** 8.1% of referral viewers buy, against 4.8% for paid search (cpc), which also brings the least traffic.
 
-![Overall funnel](images/overall_funnel.png)
+![Overall funnel](overall_funnel.png)
 
-![Conversion by traffic source](images/conversion_by_source.png)
+![Conversion by traffic source](conversion_by_source.png)
 
 ## Recommendations
 
@@ -30,9 +30,9 @@ All queries count **distinct users** (`user_pseudo_id`) reaching each step, so a
 
 | Query | What it does |
 |---|---|
-| [`01_overall_funnel.sql`](queries/01_overall_funnel.sql) | Distinct users at each funnel step |
-| [`02_funnel_by_device.sql`](queries/02_funnel_by_device.sql) | The same funnel split by desktop, mobile and tablet |
-| [`03_funnel_by_traffic_source.sql`](queries/03_funnel_by_traffic_source.sql) | The same funnel split by traffic medium |
+| [`01_overall_funnel.sql`](01_overall_funnel.sql) | Distinct users at each funnel step |
+| [`02_funnel_by_device.sql`](02_funnel_by_device.sql) | The same funnel split by desktop, mobile and tablet |
+| [`03_funnel_by_traffic_source.sql`](03_funnel_by_traffic_source.sql) | The same funnel split by traffic medium |
 
 Queries 2 and 3 use `COUNT(DISTINCT IF(event_name = ..., user_pseudo_id, NULL))` to place every funnel step side by side in one row.
 
